@@ -1,0 +1,178 @@
+@import "tailwindcss";
+
+/* ===============================
+   🔥 LÌ ÀO ENGINE DESIGN SYSTEM v7
+================================= */
+
+/* 🎨 ROOT VARIABLES */
+:root {
+  /* Colors */
+  --color-bg: #020617;
+  --color-surface: #0B1220;
+  --color-primary: #00F0FF;
+  --color-secondary: #A259FF;
+  --color-accent: #3B82F6;
+
+  /* Gradients */
+  --gradient-primary: linear-gradient(135deg, #00F0FF, #A259FF);
+  --gradient-soft: radial-gradient(circle, rgba(0,240,255,0.15), transparent 70%);
+
+  /* Glow */
+  --shadow-glow: 0 0 20px rgba(0,240,255,0.4);
+  --shadow-glow-strong: 0 0 40px rgba(0,240,255,0.8);
+  --shadow-purple: 0 0 30px rgba(162,89,255,0.4);
+
+  /* Glass */
+  --glass-bg: rgba(255,255,255,0.04);
+  --glass-border: rgba(255,255,255,0.08);
+}
+
+/* ===============================
+   🎬 KEYFRAMES (GLOBAL)
+================================= */
+@keyframes float {
+  0%,100% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+}
+
+@keyframes pulseGlow {
+  0%,100% { box-shadow: 0 0 10px rgba(0,240,255,0.3); }
+  50% { box-shadow: 0 0 30px rgba(0,240,255,1); }
+}
+
+@keyframes gradientMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ===============================
+   🌌 BASE
+================================= */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background: radial-gradient(circle at center, #0b0f19 0%, #020617 100%);
+    color: white;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    margin: 0;
+    /* optional: remove if debugging layout */
+    overflow-x: hidden;
+  }
+}
+
+/* ===============================
+   🧠 UTILITIES
+================================= */
+@layer utilities {
+
+  /* 🔳 Futuristic Grid */
+  .bg-futuristic {
+    background-color: var(--color-bg);
+    background-image:
+      linear-gradient(rgba(0,240,255,0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,240,255,0.05) 1px, transparent 1px);
+    background-size: 60px 60px;
+    animation: gradientMove 12s ease infinite;
+  }
+
+  /* 🧊 Glass */
+  .glass-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid var(--glass-border);
+    border-radius: 16px;
+    transition: all 0.3s ease;
+  }
+
+  .glass-card:hover {
+    transform: translateY(-5px) scale(1.01);
+    box-shadow: var(--shadow-glow);
+  }
+
+  /* 💡 Text Glow */
+  .text-glow {
+    text-shadow: 0 0 25px rgba(0,240,255,0.8);
+  }
+
+  /* 🌈 Gradient Text */
+  .text-gradient {
+    background: var(--gradient-primary);
+    background-size: 200% 200%;
+    animation: gradientMove 8s ease infinite;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  /* 🔵 Glow Button */
+  .btn-glow {
+    background: var(--gradient-primary);
+    padding: 12px 28px;
+    border-radius: 999px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+  }
+
+  .btn-glow:hover {
+    transform: scale(1.05);
+    box-shadow: var(--shadow-glow-strong);
+  }
+
+  /* 🧬 AI ORB */
+  .ai-orb {
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(0,240,255,0.4), transparent 70%);
+    filter: blur(80px);
+    border-radius: 50%;
+    animation: float 10s ease-in-out infinite;
+  }
+
+  /* ✨ Neon Border */
+  .neon-border {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .neon-border::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(135deg, #00F0FF, #A259FF);
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+  }
+
+  /* 🌫️ Soft Glow */
+  .soft-glow {
+    background: var(--gradient-soft);
+    filter: blur(60px);
+  }
+}
+
+/* ===============================
+   🖱️ SCROLLBAR
+================================= */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #020617;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1f2937;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-primary);
+}

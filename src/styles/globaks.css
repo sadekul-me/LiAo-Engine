@@ -1,0 +1,190 @@
+@import "tailwindcss";
+
+/* ===============================
+   🔥 LÌ ÀO ENGINE — DESIGN SYSTEM v6 (FIXED)
+================================= */
+
+/* 🎨 ROOT VARIABLES */
+:root {
+  /* Colors */
+  --color-engine-bg: #020617;
+  --color-engine-surface: #0B1220;
+  --color-engine-cyan: #00F0FF;
+  --color-engine-purple: #A259FF;
+  --color-engine-blue-soft: #3B82F6;
+
+  /* Gradients */
+  --gradient-primary: linear-gradient(135deg, #00F0FF, #A259FF);
+  --gradient-glow: radial-gradient(circle, rgba(0,240,255,0.25), transparent 70%);
+
+  /* Glow Shadows */
+  --shadow-cyan-glow: 0 0 20px rgba(0, 240, 255, 0.6);
+  --shadow-cyan-glow-intense: 0 0 40px rgba(0, 240, 255, 1);
+  --shadow-purple-glow: 0 0 25px rgba(162, 89, 255, 0.7);
+
+  /* Glass */
+  --glass-bg: rgba(255, 255, 255, 0.04);
+  --glass-border: rgba(255, 255, 255, 0.08);
+}
+
+/* ===============================
+   🎬 KEYFRAMES
+================================= */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-25px); }
+}
+
+@keyframes floatFast {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-12px); }
+}
+
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 0 10px rgba(0,240,255,0.4); }
+  50% { box-shadow: 0 0 30px rgba(0,240,255,1); }
+}
+
+@keyframes gradientMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ===============================
+   🌌 BASE
+================================= */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background: radial-gradient(circle at center, #0b0f19 0%, #020617 100%);
+    color: white;
+    margin: 0;
+    overflow-x: hidden;
+
+    /* FIXED FONT SMOOTHING */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+}
+
+/* ===============================
+   🧠 UTILITIES
+================================= */
+@layer utilities {
+
+  /* 🔳 Futuristic Grid */
+  .bg-futuristic {
+    background-color: var(--color-engine-bg);
+    background-image:
+      linear-gradient(rgba(0, 240, 255, 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0, 240, 255, 0.05) 1px, transparent 1px);
+    background-size: 60px 60px;
+    background-position: center;
+
+    /* FIXED */
+    animation: gradientMove 12s ease infinite;
+  }
+
+  /* 🧊 Glass Card */
+  .glass-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid var(--glass-border);
+    border-radius: 16px;
+    transition: all 0.3s ease;
+  }
+
+  .glass-card:hover {
+    box-shadow: var(--shadow-cyan-glow);
+    transform: translateY(-4px) scale(1.01);
+  }
+
+  /* 💡 Text Glow */
+  .text-glow {
+    text-shadow: 0 0 25px rgba(0, 240, 255, 0.8);
+  }
+
+  /* 🌈 Gradient Text */
+  .text-gradient {
+    background: var(--gradient-primary);
+    background-size: 200% 200%;
+    animation: gradientMove 8s ease infinite;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  /* 🔵 Glow Button */
+  .btn-glow {
+    background: var(--gradient-primary);
+    padding: 12px 28px;
+    border-radius: 999px;
+    color: white;
+    font-weight: 500;
+    transition: all 0.3s ease;
+  }
+
+  .btn-glow:hover {
+    box-shadow: var(--shadow-cyan-glow-intense);
+    transform: scale(1.05);
+  }
+
+  /* 🧬 AI Glow Orb */
+  .ai-orb {
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(0,240,255,0.4), transparent 70%);
+    filter: blur(80px);
+
+    /* FIXED */
+    animation: float 12s ease-in-out infinite;
+  }
+
+  /* 🧠 Floating */
+  .float-slow {
+    animation: float 12s ease-in-out infinite;
+  }
+
+  .float-fast {
+    animation: floatFast 6s ease-in-out infinite;
+  }
+
+  /* ✨ Border Glow */
+  .border-glow {
+    border: 1px solid rgba(0,240,255,0.2);
+    box-shadow: 0 0 10px rgba(0,240,255,0.3);
+  }
+
+  /* 🌫️ Soft Glow */
+  .soft-glow {
+    background: var(--gradient-glow);
+    filter: blur(60px);
+  }
+}
+
+/* ===============================
+   🖱️ SCROLLBAR
+================================= */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #020617;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1f2937;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-engine-cyan);
+}
